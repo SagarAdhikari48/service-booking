@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+.next/
+
+# Secrets – never commit real .env files
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+.vscode/

@@ -1,8 +1,12 @@
+# Start app
+```bash
+uvicorn app.main:app --reload  
+
 ## Alembic Init Migration
 
 Initialize Alembic in your project:
 
-```bash where venv activated inside backend folder
+#wßhere venv activated inside backend folder
 alembic init alembic
 
 # run migration

@@ -1,6 +1,7 @@
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.routes import auth, users
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import RequestLoggingMiddleware, setup_logging
@@ -18,6 +19,7 @@ def create_app() -> FastAPI:
         redoc_url="/redoc",
     )
 
+    # Middleware: the LAST one added is the OUTERMOST (runs first)
     app.add_middleware(RequestLoggingMiddleware)
     app.add_middleware(
         CORSMiddleware,
@@ -28,6 +30,11 @@ def create_app() -> FastAPI:
     )
     register_exception_handlers(app)
 
+    # All versioned API routes live under /api/v1
+    api = APIRouter(prefix=settings.API_PREFIX)
+    for module in (auth, users):
+        api.include_router(module.router)
+    app.include_router(api)
 
     @app.get("/health", tags=["Health"])
     def health():

@@ -15,5 +15,8 @@ alembic revision --autogenerate -m ```[migrations Names]
 # apply migration to database
 alembic upgrade head
 
-# Inspect what is created in database 
+# Inspect what is created in database  Open SQL shell inside docker container
 docker exec -it booking_db psql -U postgres -d booking_db
+
+# Update role from database of container booking_db
+docker exec -it booking_db psql -U postgres -d booking_db -c "UPDATE users SET role='ADMIN' WHERE email='sagar@test.com';"

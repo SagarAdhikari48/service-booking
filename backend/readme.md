@@ -20,3 +20,10 @@ docker exec -it booking_db psql -U postgres -d booking_db
 
 # Update role from database of container booking_db
 docker exec -it booking_db psql -U postgres -d booking_db -c "UPDATE users SET role='ADMIN' WHERE email='sagar@test.com';"
+
+# Start Redis
+docker compose up -d redis
+docker compose ps          # booking_db and booking_redis both Up
+
+# live view of every Redis command:
+docker exec -it booking_redis redis-cli MONITOR

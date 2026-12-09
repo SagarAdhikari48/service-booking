@@ -33,3 +33,6 @@ python -m app.scripts.seed
 
 # Want the full sample data? This optional reset gives you a clean database:
 alembic downgrade base && alembic upgrade head && python -m app.scripts.seed
+
+# Run the tests 
+python -m pytest

@@ -1,6 +1,4 @@
 "use client";
-
-// TEMPORARY test page for Step 15 – replaced in Step 16.
 import { useState } from "react";
 
 import { Alert } from "@/components/ui/Alert";

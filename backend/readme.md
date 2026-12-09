@@ -27,3 +27,9 @@ docker compose ps          # booking_db and booking_redis both Up
 
 # live view of every Redis command:
 docker exec -it booking_redis redis-cli MONITOR
+
+# Run seed script also see the emails setting in the config
+python -m app.scripts.seed
+
+# Want the full sample data? This optional reset gives you a clean database:
+alembic downgrade base && alembic upgrade head && python -m app.scripts.seed

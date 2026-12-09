@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     REDIS_URL: str = ""                
     SERVICE_CACHE_TTL_SECONDS: int = 60
 
-    FIRST_ADMIN_EMAIL: str = "admin@example.com"
+    FIRST_ADMIN_EMAIL: str = "admin@gmail.com"
     FIRST_ADMIN_PASSWORD: str = "Admin@123"
 
     @field_validator("DATABASE_URL")

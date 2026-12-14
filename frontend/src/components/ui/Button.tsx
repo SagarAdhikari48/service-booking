@@ -2,14 +2,16 @@ import type { ComponentProps } from "react";
 
 import { Spinner } from "./Spinner";
 
-type Variant = "primary" | "secondary" | "danger" | "ghost";
 type Size = "sm" | "md";
+
+type Variant = "primary" | "secondary" | "danger" | "ghost" | "ghostDanger";
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-brand-600 text-white hover:bg-brand-700",
   secondary: "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50",
   danger: "bg-red-600 text-white hover:bg-red-700",
   ghost: "text-slate-600 hover:bg-slate-100",
+  ghostDanger: "text-red-600 hover:bg-red-50",
 };
 
 const SIZES: Record<Size, string> = {

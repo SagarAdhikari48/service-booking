@@ -74,10 +74,10 @@ export function Navbar() {
           {!loading &&
             (user ? (
               <div className="flex items-center gap-3 pt-2 sm:pl-4 sm:pt-0">
-                <span className="text-sm text-slate-500">{user.full_name}</span>
                 <Button size="sm" variant="secondary" onClick={handleLogout}>
                   Log out
                 </Button>
+                <span className="text-sm text-slate-500">{user.full_name}</span>
               </div>
             ) : (
               <div className="flex items-center gap-2 pt-2 sm:pl-4 sm:pt-0">

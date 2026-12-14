@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: booking_db
     ports:
-      - "5433:5432"          # host:container
+      - "5433:5432"          # host:container (5433 on your Mac, for local development)
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -20,12 +20,51 @@ services:
     image: redis:7-alpine
     container_name: booking_redis
     ports:
-      - "6379:6379"          # host:container
+      - "6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
       retries: 10
+
+  backend:
+    build: ./backend
+    container_name: booking_backend
+    environment:
+      # Inside Docker's network, services reach each other by SERVICE NAME, on the CONTAINER port
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/booking_db
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: http://localhost:3000
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-only-change-me-in-production}
+      FIRST_ADMIN_EMAIL: ${FIRST_ADMIN_EMAIL:-admin@example.com}
+      FIRST_ADMIN_PASSWORD: ${FIRST_ADMIN_PASSWORD:-Admin@123}
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # The BROWSER calls the API, so this must be reachable from your machine, not "backend:8000"
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    container_name: booking_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   pgdata:

@@ -36,3 +36,6 @@ alembic downgrade base && alembic upgrade head && python -m app.scripts.seed
 
 # Run the tests 
 python -m pytest
+
+# Run the app using docker compose
+docker compose up --build  
